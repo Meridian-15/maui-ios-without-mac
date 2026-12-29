@@ -1,0 +1,51 @@
+name: iOS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Matched to finished Xcode 27.2 and pre-installed iOS 27.2 simulators on GitHub's xcode-27 runner.
+  # See README.md for Xcode 27.3 and .NET 10 LTS pairings.
+  XCODE_VERSION: "27.2"
+  DOTNET_SDK_VERSION: "11.0.101"
+  WORKLOAD_SET_VERSION: "11.0.101.1"
+  TARGET_FRAMEWORK: "net11.0-ios"
+  PROJECT_PATH: "TinyMaui/TinyMaui.csproj"
+
+jobs:
+  # Builds for the iOS simulator, boots an iPhone simulator, launches the app, and saves a screenshot.
+  simulator:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: ci/xcode.sh "${{ env.XCODE_VERSION }}"
+      - run: ci/install-dotnet.sh "${{ env.DOTNET_SDK_VERSION }}" "${{ env.WORKLOAD_SET_VERSION }}" maui
+      - run: ci/simulator.sh "${{ env.PROJECT_PATH }}" "${{ env.TARGET_FRAMEWORK }}" iossimulator-arm64
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ios-simulator-screenshot
+          path: build/simulator.png
+          if-no-files-found: error
+          retention-days: 14
+
+  # Compiles an unsigned Release device bundle (ios-arm64) with no Apple account required.
+  unsigned:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: ci/xcode.sh "${{ env.XCODE_VERSION }}"
+      - run: ci/install-dotnet.sh "${{ env.DOTNET_SDK_VERSION }}" "${{ env.WORKLOAD_SET_VERSION }}" maui
+      - run: ci/build-unsigned.sh "${{ env.PROJECT_PATH }}" "${{ env.TARGET_FRAMEWORK }}"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ios-unsigned-app
+          path: build/*-unsigned.app.zip
+          if-no-files-found: error
+          retention-days: 14

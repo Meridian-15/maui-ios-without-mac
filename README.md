@@ -2,6 +2,10 @@
 
 Use GitHub Actions' free standard macOS runners (`xcode-27`) to compile your iOS app, boot an iPhone simulator, save a screenshot, and verify an unsigned Release device build on every push without an Apple account. Visual Studio 2026 removed [iOS Hot Restart](https://learn.microsoft.com/en-us/dotnet/maui/ios/hot-restart?view=net-maui-10.0) and Visual Studio for Mac was retired on August 31, 2024, so every Windows .NET MAUI and Uno Platform iOS build now runs on a Mac with Xcode.
 
+<img src="docs/simulator.png" width="230" alt="This template's .NET MAUI app in the iPhone simulator, captured by GitHub Actions">
+
+That's this repository's app on December 29, 2026, from [its first green run](https://github.com/Meridian-15/maui-ios-without-mac/actions/runs/52634762200).
+
 We're [Roomier](https://roomier.dev), and we rent out Macs. `npx -y roomier up` doesn't support .NET MAUI or Uno, so on a rented Mac mini M6 you install .NET into `$HOME/.dotnet` over SSH (`npx -y roomier ssh`), build with `dotnet`, and open the Mac's desktop in your browser to use the iPhone simulator. It's US$139 a month, US$59 a week, or US$15 a day. A day or week ends on its own, and you can cancel a month any day and [only pay for the days you had it](https://roomier.dev/mac/order?for=month).
 
 ## Add this to an existing .NET MAUI or Uno app (Windows or Linux)
@@ -109,7 +113,16 @@ We're [Roomier](https://roomier.dev), and we rent out Macs. When CI screenshots 
 
 ## What was checked
 
-Checked locally with `ci/selftest.sh`: `bash -n` on all scripts, `plutil -lint` and `UIScene` keys in `Info.plist`, `.github/workflows/ios.yml` YAML parsing, `ci/xcode.sh` version selection (skipping Release Candidate symlinks), and dry-run bundle/screenshot handling with spaced app names. Live `xcode-27` simulator and unsigned builds run on GitHub Actions when pushed.
+Checked locally with `ci/selftest.sh`: `bash -n` on all scripts, `plutil -lint` and `UIScene` keys in `Info.plist`, `.github/workflows/ios.yml` YAML parsing, `ci/xcode.sh` version selection (skipping Release Candidate symlinks), and dry-run bundle/screenshot handling with spaced app names.
+
+Verified in [run 52634762200](https://github.com/Meridian-15/maui-ios-without-mac/actions/runs/52634762200) on `xcode-27` (Apple silicon, Xcode 27.2, .NET SDK 11.0.101, workload set 11.0.101.1):
+
+| Job | Result | Time once a Mac started |
+| --- | --- | --- |
+| `simulator` | Installed .NET and MAUI, built with 0 warnings, opened the app on an iPhone 18 Pro Max (iOS 27.2), saved `simulator.png` | 6 min 34 s |
+| `unsigned` | Built the Release app for `ios-arm64` without signing (10.7 MB zipped) | 2 min 56 s |
+
+**Not tried:** signing, TestFlight, Uno Platform, and the .NET 10 versions in the table above. GitHub had no `xcode-27` Mac free on the first try that evening, so the run waited about half an hour and was started twice.
 
 ---
 

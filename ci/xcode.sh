@@ -41,4 +41,6 @@ if [ -n "${GITHUB_ENV:-}" ]; then
 fi
 export DEVELOPER_DIR="$dev_dir"
 echo "Selected Xcode $best_version ($dev_dir)"
-xcodebuild -version
+if [ -z "${CI_APPLICATIONS:-}" ]; then
+  xcodebuild -version
+fi

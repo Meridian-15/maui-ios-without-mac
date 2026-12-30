@@ -46,6 +46,8 @@ export PATH="$HOME/.dotnet:$HOME/.dotnet/tools:$PATH"
 dotnet workload install maui --version 11.0.101.2
 ```
 
+On December 30, 2026, we ran this on our Mac mini M6 over SSH from another Mac: 50 seconds for .NET and the workload, 14 for the first simulator build of `TinyMaui`, 18 to start the simulator and open the app, and 23 for the unsigned Release build for an iPhone.
+
 Add the two `export` lines to `~/.zshrc` on the Mac. For `.NET 10` LTS, use `10.0.405` and `10.0.405.2`. For Uno Platform or plain `.NET for iOS`, replace `maui` with `ios`.
 
 2. **Copy your project over SSH or pull from Git**, then build or launch in the Simulator ([Microsoft iOS CLI docs](https://github.com/dotnet/docs-maui/blob/main/docs/ios/cli.md)):

@@ -92,7 +92,7 @@ Every `.NET for iOS` release requires one matching Xcode version. On GitHub's `x
 | Target Xcode | Where it runs | .NET 11 SDK + workload set | .NET 10 (LTS) SDK + workload set | Source |
 | --- | --- | --- | --- | --- |
 | **Xcode 27.3** | Dedicated Mac with Xcode 27.3 | `11.0.101` + `11.0.101.2` (`iOS 27.3.11109`) | `10.0.405` + `10.0.405.2` (`iOS 27.3.10074`) | [macios .NET 11](https://github.com/dotnet/macios/releases/tag/dotnet-11.0.1xx-xcode27.3-11109), [.NET 10](https://github.com/dotnet/macios/releases/tag/dotnet-10.0.1xx-xcode27.3-10074) |
-| **Xcode 27.2** | GitHub `xcode-27` (this template) | `11.0.101` + `11.0.101.1` (`iOS 27.2.11078`) | `10.0.405` + `10.0.405.1` (`iOS 27.2.10029`) | [macios .NET 11](https://github.com/dotnet/macios/releases/tag/dotnet-11.0.1xx-xcode27.2-11078), [.NET 10](https://github.com/dotnet/macios/releases/tag/dotnet-10.0.1xx-xcode27.2-10029) |
+| **Xcode 27.2** | GitHub `xcode-27` (this template) | `11.0.101` + `11.0.101.1` (`iOS 27.2.11078`) | `10.0.405` + `10.0.405.1` (`iOS 27.2.10029`) | [macios .NET 11](https://github.com/dotnet/macios/releases/tag/dotnet-11.0.1xx-xcode27.2.11078), [.NET 10](https://github.com/dotnet/macios/releases/tag/dotnet-10.0.1xx-xcode27.2.10029) |
 | **Xcode 26.6** | GitHub `macos-latest` / `macos-26` | Not supported (.NET 11 requires Xcode 27.2+) | `10.0.401` + `10.0.401` (`iOS 26.5.10318`) | [macios .NET 10](https://github.com/dotnet/macios/releases/tag/dotnet-10.0.1xx-xcode26.5-10318) |
 
 Pinned GitHub Actions in `.github/workflows/ios.yml` (checked December 29, 2026): `actions/checkout@v7.0.1` and `actions/upload-artifact@v7.0.2`.
